@@ -49,3 +49,14 @@ The inspected deployment UI is a retail billing/inventory application named Garm
 
 ## Safety
 No production change was made. No database, export workbook, log, or appsettings file contents were opened.
+
+## Follow-up checks
+
+Date: 2026-12-24
+
+- Vercel project firewall lookup returned `configured: false`; no custom firewall configuration is active for this project, so Vercel's default firewall applies. This does not by itself indicate that the application is vulnerable.
+- A read-only attempt to issue HTTP HEAD requests for selected database/export/log/config paths could not complete from the current execution environment because outbound network access failed. No response status, content type, or content length was obtained. **Public accessibility remains unverified**; do not interpret this as either exposed or protected.
+- The Vercel Security Review findings endpoint returned HTTP 404 for this project-scoped query. This is not evidence that the project has zero findings; security-review availability/results remain unverified.
+
+### Next safe verification
+Run HEAD-only requests from an authorized environment against the candidate artifact paths, recording only status and response headers. Do not GET or download the artifacts. If HEAD is unsupported, stop and ask the owner to verify through their hosting/security tooling rather than retrieving sensitive file contents.
