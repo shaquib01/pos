@@ -13,3 +13,6 @@ All notable project changes are recorded here.
 - Identified .NET 8 ASP.NET Core, Photino.NET, EF Core SQLite, EPPlus, and vanilla JavaScript.
 - Flagged database/export artifacts in static output for exposure verification; contents were not opened.
 - Documented source-recovery and security-audit priorities.
+- Checked active Vercel firewall configuration: no custom rules are configured.
+- Attempted metadata-only checks for candidate static artifacts; outbound network failure prevented verification, so public exposure remains unknown.
+- Vercel Security Review query returned 404; no conclusion about findings can be drawn.
