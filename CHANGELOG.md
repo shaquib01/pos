@@ -16,3 +16,6 @@ All notable project changes are recorded here.
 - Checked active Vercel firewall configuration: no custom rules are configured.
 - Attempted metadata-only checks for candidate static artifacts; outbound network failure prevented verification, so public exposure remains unknown.
 - Vercel Security Review query returned 404; no conclusion about findings can be drawn.
+- Expanded the deployment source inventory and documented the limits of the partial source snapshot.
+- Recorded the .NET 8 project/package versions and preliminary SQLite, Excel background-sync, Swagger, and permissive CORS review leads.
+- Updated project status and AI handoff; no application source or production configuration changed.
