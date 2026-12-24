@@ -60,3 +60,21 @@ Date: 2026-12-24
 
 ### Next safe verification
 Run HEAD-only requests from an authorized environment against the candidate artifact paths, recording only status and response headers. Do not GET or download the artifacts. If HEAD is unsupported, stop and ask the owner to verify through their hosting/security tooling rather than retrieving sensitive file contents.
+
+
+## Additional source inventory (read-only)
+
+A second deployment-tree inspection confirmed that the visible source-like files are located under `src/.vercel/output/static/`, rather than in a clearly identified original repository root. The tree includes:
+- `Program.cs`, `GarmentPOS.csproj`, and `Data/AppDb.cs`.
+- Models: `AppSetting.cs`, `Creditor.cs`, `ExtendedModels.cs`, `InventoryItem.cs`, and `Sale.cs`.
+- Excel sync services: `ExcelSyncService.cs`, `ExcelSyncQueue.cs`, and `ExcelSyncBackgroundService.cs`.
+- Frontend: `index.html`, `wwwroot/index.html`, `wwwroot/index.css`, and `wwwroot/app.js`.
+
+The project file identifies .NET 8 and package versions: BarcodeLib 3.1.5, EF Core SQLite/Tools 8.0.4, EPPlus 7.0.9, Photino.NET 4.0.16, and Swashbuckle.AspNetCore 6.6.2. The project is configured with `OutputType=WinExe`.
+
+The beginning of `Program.cs` confirms a SQLite connection fallback of `Data Source=billing.db`, registration of the Excel sync queue/background service, Swagger services, and a CORS policy allowing any origin, method, and header. This is a review finding, not proof of an exploitable issue: endpoint authorization, environment-specific behavior, and full middleware ordering could not be verified because the large source response was truncated.
+
+The deployment file-content API truncated large files (including `Program.cs`, `ExcelSyncService.cs`, frontend HTML/JS/CSS) before their full contents could be examined. Small model files and the project file were readable. No database, workbook, log, or appsettings contents were fetched.
+
+### Recovery conclusion
+The deployment contains useful fragments of application source, but it is not a reliable or complete source handoff: the tree is truncated, source files are nested in a static output directory, and large files are truncated by the inspection response. Recover the original project folder or a source archive from the owner/developer before attempting a faithful build or port. Do not reconstruct missing code from the compiled deployment alone.
