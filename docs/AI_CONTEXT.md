@@ -37,7 +37,7 @@ No migration architecture has been selected. The existing code appears to be a .
 
 ## Start-of-session checklist
 1. Read README.md, AGENTS.md, VERSION, CHANGELOG.md, docs/PROJECT_STATUS.md, docs/ROADMAP.md, docs/DEPLOYMENT.md, and docs/INITIAL_AUDIT.md.
-2. Locate/recover the complete original source, not just compiled/published artifacts. The deployment tree contains source-like files under `src/.vercel/output/static/`, but large files are truncated by the inspection API; do not reconstruct missing code from this partial snapshot.
+2. Locate/recover the complete original source, not just compiled/published artifacts. The `shaquib01/pos` GitHub repo currently has only the `main` branch and documentation files; it has no application source tree or CI workflow. A repository search for `GarmentPOS` under the owner found no matching repo. The deployment tree contains source-like files under `src/.vercel/output/static/`, but large files are truncated by the inspection API; do not reconstruct missing code from this partial snapshot.
 3. Audit all routes, login/authentication, authorization, data flows, and the hostel-discount requirement. The visible Program.cs prefix registers SQLite (fallback `Data Source=billing.db`), Excel sync background services, Swagger, and CORS allowing any origin/method/header; treat this as a review lead, not a confirmed vulnerability, until the full source and middleware are inspected.
 4. Verify the deployment artifact's static files do not expose databases, exports, logs, configs, or build artifacts.
 5. Establish a reproducible local build and test baseline.
