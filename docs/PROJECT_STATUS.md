@@ -4,37 +4,49 @@ Last updated: 2026-12-24
 
 ## Current state
 - Repository: https://github.com/shaquib01/pos
-- Initial README commit created.
-- Project documentation is being established.
-- Existing production website: https://nalandamatchingcentre.vercel.app/
-- Production deployment and settings have not been changed.
-- The application's source code and actual architecture have not yet been audited.
+- Eight handoff/documentation files were committed and verified.
+- Production website: https://nalandamatchingcentre.vercel.app/
+- Vercel deployment source is reported as `drop`; no connected Git source was identified.
+- The latest deployment artifact exposes a source-file tree (412 entries reported; listing returned 344 and was truncated).
+- Artifact inspection identifies a .NET 8 GarmentPOS app, not a conventional React/Vue project.
+- No production deployment, Vercel setting, or live file has been changed.
 
-## Confirmed requirements
-- Cross-platform targets: web/PWA, Android, iOS, Windows, macOS, Linux.
-- Preserve login gate; no public sign-up.
-- Preserve hostel-discount section and its styling/functionality.
-- Keep production website isolated from development.
+## Initial technical findings
+- .NET 8 ASP.NET Core Web SDK project.
+- Photino.NET dependency suggests desktop-host integration.
+- EF Core SQLite and EPPlus dependencies.
+- Vanilla JavaScript frontend.
+- Deployed UI title: “GarmentPOS – Retail Billing & Inventory”.
+- Domain models include inventory, sales, creditors, customers, expenses, purchases, and ledger records.
+- Program.cs prefix registers SQLite, Excel sync services, Swagger, and a permissive CORS policy. Full security/auth review is still pending.
+- Deployment artifact tree includes database and spreadsheet export artifacts. Their contents were not opened. Treat as a potential data exposure until checked.
 
-## Not yet verified
-- Whether this repository contains the deployed website source.
-- Current frontend/backend frameworks and versions.
-- Authentication provider and authorization model.
-- Database, API contracts, hosting topology, and build commands.
-- Existing automated tests and CI workflows.
-- Which cross-platform packaging strategy is appropriate.
+## Requirements still to verify
+- Whether this GarmentPOS deployment is the exact product intended for the cross-platform project.
+- Where the original complete source repository is.
+- Whether and where the hostel-discount section exists in this product.
+- Login gate, authentication provider, authorization, and API security.
+- Database use across multiple devices/users and backup strategy.
+- Excel sync behavior and external integrations.
+- Build/test commands and CI baseline.
 
 ## Completed
-- Initial project README committed.
-- Project goals and safety requirements captured in handoff documentation.
+- Project handoff documentation uploaded to GitHub and verified.
+- Vercel project/deployment metadata inspected read-only.
+- Deployment file tree inspected read-only.
+- Selected source/project files inspected without opening database or spreadsheet contents.
+- Initial architecture and potential artifact-exposure risks documented.
 
 ## Next steps
-1. Add the remaining project handoff documents and verify repository contents.
-2. Locate and inspect the actual source repository for the production website.
-3. Audit routes, authentication, hostel-discount functionality, data storage, and integrations.
-4. Establish baseline build and test results.
-5. Select the cross-platform architecture based on evidence.
-6. Implement in a separate development branch/environment without changing production.
+1. Confirm whether the GarmentPOS app is the intended Nalanda Matching Centre application.
+2. Locate/recover its original source repository or original project folder.
+3. Verify whether database/export/config/log files in the deployment artifact are publicly accessible; do not download or expose their contents.
+4. Audit authentication, API endpoints, CORS, SQLite and Excel sync.
+5. Establish a local build/test baseline from the complete source.
+6. Select platform packaging and backend architecture.
+7. Work on an isolated branch and preview environment; production remains untouched.
 
 ## Blockers
-- The source of the live website has not yet been identified or confirmed.
+- Original source repository/project folder has not been identified.
+- The artifact response truncated several large source files, so this is not a complete code audit.
+- Product-scope mismatch remains unresolved: deployed UI is GarmentPOS, while the handoff requirements also mention a hostel-discount section.
