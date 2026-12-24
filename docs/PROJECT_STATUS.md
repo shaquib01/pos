@@ -35,6 +35,9 @@ Last updated: 2026-12-24
 - Vercel project/deployment metadata inspected read-only.
 - Deployment file tree inspected read-only.
 - Selected source/project files inspected without opening database or spreadsheet contents.
+- Additional source inventory recovered from the deployment tree: Program.cs, project file, EF model files, Excel sync services, and vanilla JS frontend assets.
+- Project file confirms .NET 8, WinExe, BarcodeLib 3.1.5, EF Core 8.0.4, EPPlus 7.0.9, Photino.NET 4.0.16, and Swashbuckle 6.6.2.
+- Program.cs prefix shows SQLite fallback `Data Source=billing.db`, Excel background sync registration, Swagger service registration, and permissive CORS. Full route/auth review is not possible from truncated source.
 - Initial architecture and potential artifact-exposure risks documented.
 - Follow-up firewall lookup confirmed no custom Vercel firewall configuration (default firewall applies).
 - Metadata-only HTTP checks could not complete from this execution environment; public accessibility of candidate artifact paths remains unverified.
@@ -50,6 +53,6 @@ Last updated: 2026-12-24
 7. Work on an isolated branch and preview environment; production remains untouched.
 
 ## Blockers
-- Original source repository/project folder has not been identified.
+- Original source repository/project folder has not been identified; deployment fragments are incomplete and are not a substitute for the source project.
 - The artifact response truncated several large source files, so this is not a complete code audit.
 - Product-scope mismatch remains unresolved: deployed UI is GarmentPOS, while the handoff requirements also mention a hostel-discount section.
