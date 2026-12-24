@@ -36,11 +36,14 @@ Last updated: 2026-12-24
 - Deployment file tree inspected read-only.
 - Selected source/project files inspected without opening database or spreadsheet contents.
 - Initial architecture and potential artifact-exposure risks documented.
+- Follow-up firewall lookup confirmed no custom Vercel firewall configuration (default firewall applies).
+- Metadata-only HTTP checks could not complete from this execution environment; public accessibility of candidate artifact paths remains unverified.
+- Project-scoped Vercel Security Review lookup returned 404; findings status remains unknown.
 
 ## Next steps
 1. Confirm whether the GarmentPOS app is the intended Nalanda Matching Centre application.
 2. Locate/recover its original source repository or original project folder.
-3. Verify whether database/export/config/log files in the deployment artifact are publicly accessible; do not download or expose their contents.
+3. Run authorized HEAD-only checks for database/export/config/log paths from an environment with network access; do not download or expose their contents.
 4. Audit authentication, API endpoints, CORS, SQLite and Excel sync.
 5. Establish a local build/test baseline from the complete source.
 6. Select platform packaging and backend architecture.
