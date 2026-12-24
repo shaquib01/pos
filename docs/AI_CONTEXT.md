@@ -1,38 +1,45 @@
 # AI project context and handoff
 
 ## Purpose
-Build a maintainable cross-platform application for Nalanda Matching Centre, using the existing website as the product reference while keeping production stable.
+Build a maintainable cross-platform application for Nalanda Matching Centre while keeping the current production website stable.
 
-## Existing product
+## Existing product and repository
 - Production website: https://nalandamatchingcentre.vercel.app/
-- GitHub repository supplied for this project: https://github.com/shaquib01/pos
-- The production website must remain untouched during initial investigation and parallel app development.
+- Working Git repository for this project: https://github.com/shaquib01/pos
+- The Git repository initially contained only the handoff documentation; it is not yet confirmed as the original website source.
+- Vercel project: nalandamatchingcentre
+- Latest inspected production deployment: dpl_4xaPCyMW62Ey9WXQTxxuJuPcRaPQ
+- Vercel reports deployment source as `drop`, not a Git commit/repository. The original source repository is still unknown.
+- Production settings and deployment have not been changed.
 
-## Required product constraints
+## Requirements to preserve
 - Targets: web/PWA, Android, iOS, Windows, macOS, and Linux.
-- Keep the current login gate.
-- No public sign-up.
-- Preserve the hostel-discount section, including visual styling and existing functionality.
-- Business context includes clothing and school-uniform manufacturing/retail, but do not assume this project is a POS system until the source has been inspected.
+- Keep the existing login gate; no public sign-up.
+- Preserve the hostel-discount section, styling, and behavior if it belongs to the intended product. Its presence in the recovered GarmentPOS artifact has not yet been verified.
+- Keep development and production isolated.
+
+## Initial deployment audit
+See docs/INITIAL_AUDIT.md. The deployment artifact identifies a .NET 8 ASP.NET Core Web SDK project named GarmentPOS, with Photino.NET, EF Core SQLite, EPPlus, and a vanilla JavaScript UI. The displayed UI title is “GarmentPOS – Retail Billing & Inventory”.
+
+The artifact tree also includes SQLite database files and spreadsheet exports. Their contents were not accessed. Treat them as potentially sensitive and do not copy them into Git or another public artifact. Verify whether these files are web-accessible and remove them from future deployment output after obtaining the actual source.
 
 ## Architecture status
-No framework or architecture has been selected. Capacitor, Tauri, or another approach may be evaluated only after auditing the actual source, dependencies, backend, authentication, and deployment setup. Do not present a provisional option as a decision.
+No migration architecture has been selected. The existing code appears to be a .NET 8 web application with desktop support; evaluate whether to retain .NET/Photino and add platform-specific packaging, or use another approach, only after recovering and auditing the full source. Do not prematurely choose Capacitor/Tauri or rewrite the app.
 
-## Engineering considerations
-- PWA service-worker caching must not expose or serve one user's authenticated data to another.
-- Native mobile releases require platform-specific builds, signing, and store/distribution workflows; do not promise silent updates.
-- Desktop distribution should use signed artifacts and secure update metadata if an updater is implemented.
-- Keep API secrets on trusted server infrastructure, never in shipped client bundles.
-- Preserve accessibility, responsive behavior, and existing authentication boundaries.
+## Engineering and security considerations
+- Audit authentication/authorization and API endpoints before exposing the app on more platforms.
+- Review CORS policy; the inspected Program.cs prefix showed a permissive AllowAnyOrigin/AllowAnyMethod/AllowAnyHeader policy. Determine whether it is appropriate and tighten it if necessary after inspecting the complete source.
+- Verify SQLite database lifecycle, backups, concurrency, and whether a local DB is suitable for multi-device/multi-user use.
+- Review Excel sync, file paths, and export handling.
+- Do not cache authenticated API responses or private pages in a shared PWA cache.
+- Keep API secrets and signing credentials out of client bundles and Git.
+- Native mobile builds require platform signing and distribution workflows; do not promise silent native updates.
 
 ## Start-of-session checklist
-1. Read README.md, AGENTS.md, VERSION, CHANGELOG.md, docs/PROJECT_STATUS.md, docs/ROADMAP.md, and docs/DEPLOYMENT.md.
-2. Inspect the actual repository tree and recent history.
-3. Identify the source of truth for the currently deployed website.
-4. Map existing routes, components, data flows, authentication, and discount behavior.
-5. Create a baseline build/test report before changing code.
-6. Propose a migration plan that keeps production isolated.
-7. Update this file and the status/changelog as decisions are made.
-
-## Current known blocker
-The repository was previously found empty. A README has now been committed; confirm repository contents and source availability before implementation.
+1. Read README.md, AGENTS.md, VERSION, CHANGELOG.md, docs/PROJECT_STATUS.md, docs/ROADMAP.md, docs/DEPLOYMENT.md, and docs/INITIAL_AUDIT.md.
+2. Locate/recover the complete original source, not just compiled/published artifacts.
+3. Audit all routes, login/authentication, authorization, data flows, and the hostel-discount requirement.
+4. Verify the deployment artifact's static files do not expose databases, exports, logs, configs, or build artifacts.
+5. Establish a reproducible local build and test baseline.
+6. Decide the platform strategy based on the real source and backend requirements.
+7. Update this file and project status after each substantial work session.
